@@ -1,0 +1,9 @@
+- insert:
+    - id: model-body
+      name: '@local/dsh-model-body'
+      config:
+        rules:
+          - provider: xestrata
+            model: qwen4-35b-a3b-unsloth-ud-iq4_xs
+            enabled: false
+            json: '{"xestrata_draft":"off"}'

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model request parameters",
+    "description": "Add JSON parameters to XeStrata and other pi-ai requests here. Rules match exact provider and model IDs from the next call. The IQ4 example is off by default. Keep secrets out of plain-text settings. Disable the plugin to send original requests."
+  }
+}
