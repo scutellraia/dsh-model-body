@@ -4,17 +4,28 @@
 
 Add per-model JSON parameters to DeepSeek Harness requests without changing providers, endpoints or credentials. No proxy is needed. **No requests are modified by default.**
 
-## Install
+## Supported versions
 
-This unofficial plugin targets **DSH 0.3.0-rc.1**. It wraps an internal method of the built-in pi-ai adapter, so the runtime version is deliberately pinned. Check compatibility before upgrading DSH.
+| DSH version | Status |
+|---|---|
+| 0.4.x (verified on 0.4.0-rc.1) | ✅ Verified |
+| 0.3.x (verified on 0.3.0-rc.1) | ✅ Verified |
+| Below 0.3.0-rc.1 | ❌ Not supported |
+| 0.5.0 and later | ❌ Not verified |
+
+This unofficial plugin wraps internal methods of the built-in pi-ai adapter (`llm.adapters`, `streamWithSnapshot`, `profileOf`). These are not part of the public contract and may change between DSH releases. The plugin is verified on 0.3.0-rc.1 and 0.4.0-rc.1; after a DSH upgrade, if the plugin fails to load, check whether the `engines.dsh` range still covers the new version.
+
+## Install
 
 In **Plugins → Add plugin → Install a third-party plugin**, enter:
 
 ```text
-github:scutellraia/dsh-model-body#v1.0.0
+github:scutellraia/dsh-model-body#v1.1.0
 ```
 
 Alternatively, download the ZIP from [Releases](https://github.com/scutellraia/dsh-model-body/releases), extract it to a permanent directory and enter the absolute path of the folder containing `package.json`. Keep that directory in place because DSH links local installs. Choose one installation method.
+
+If DSH reports "cannot resolve profile bundle" or `incompatible-version`, the `engines.dsh` range does not cover your running DSH version. Make sure you installed the plugin version that matches your DSH release.
 
 ## Use
 

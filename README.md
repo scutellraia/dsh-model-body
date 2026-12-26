@@ -4,17 +4,28 @@
 
 在 DeepSeek Harness 中为不同模型设置独立的 JSON 请求参数。沿用现有提供方、模型、API 地址和凭据，不需要本地代理。**安装后默认不改任何请求。**
 
-## 安装
+## 支持的版本
 
-适配 **DSH 0.3.0-rc.1**。这是非官方插件，使用 DSH 内置 pi-ai 适配器的内部接口，因此版本号有意锁定。升级 DSH 前请先确认兼容性。
+| DSH 版本 | 状态 |
+|---|---|
+| 0.4.x（在 0.4.0-rc.1 实测） | ✅ 已验证 |
+| 0.3.x（在 0.3.0-rc.1 实测） | ✅ 已验证 |
+| 低于 0.3.0-rc.1 | ❌ 不支持 |
+| 0.5.0 及以上 | ❌ 未验证 |
+
+这是非官方插件，使用 DSH 内置 pi-ai 适配器的内部接口（`llm.adapters`、`streamWithSnapshot`、`profileOf`）。这些接口未写入公开契约，DSH 升级可能改动它们。插件在 0.3.0-rc.1 和 0.4.0-rc.1 上实测可用；升级 DSH 后如果插件无法加载，请先核对 `engines.dsh` 的范围是否仍覆盖新版本。
+
+## 安装
 
 在 **插件 → 添加插件 → 安装第三方插件** 输入：
 
 ```text
-github:scutellraia/dsh-model-body#v1.0.0
+github:scutellraia/dsh-model-body#v1.1.0
 ```
 
 也可以从 [Releases](https://github.com/scutellraia/dsh-model-body/releases) 下载 ZIP，解压到固定目录，将包含 `package.json` 的文件夹绝对路径填入安装框。目录安装使用链接，请保留解压目录。两种方式任选其一。
+
+如果 DSH 报「无法读取或解析此插件」或 `incompatible-version`，说明 `engines.dsh` 的范围不覆盖当前 DSH 版本，请确认安装的是与你的 DSH 版本匹配的插件版本。
 
 ## 第一次使用
 
